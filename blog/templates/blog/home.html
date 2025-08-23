@@ -1,15 +1,19 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Blog Homepage</title>
+    <title>Blog Homepage ({{ posts|length }})</title>
+    <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body>
-    <h1>All Blog Posts</h1>
-    <ul>
+<body class="bg-gray-100 min-h-screen p-8">
+    <h1 class="text-4xl font-bold text-gray-800 mb-8">All Blog Posts ({{ posts|length }})</h1>
+    <ul class="space-y-4">
         {% for post in posts %}
-        <li>
-            <a href="{% url 'post_detail' post.id %}">{{ post.title }}</a> 
-            by {{ post.author.username }} on {{ post.created_at|date:"M d, Y" }}
+        <li class="bg-white rounded-lg shadow-md p-4 hover:shadow-lg transition-shadow duration-200">
+            <a href="{% url 'post_detail' post.id %}" class="text-blue-600 hover:text-blue-800 text-xl font-semibold">{{ post.title }}</a>
+            <p class="text-gray-600 mt-2">
+                by <span class="font-medium">{{ post.author.username }}</span> 
+                on <span class="italic">{{ post.created_at|date:"M d, Y" }}</span>
+            </p>
         </li>
         {% endfor %}
     </ul>
